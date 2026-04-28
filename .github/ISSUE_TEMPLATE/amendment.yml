@@ -1,0 +1,56 @@
+name: Түзету 
+description: ✏️ Түзетуді ұсыныңыз немесе қатеге назар аударыңыз
+title: '[ТҮЗЕТУ] <тақырып>'
+labels: ['Ұсынылған түзету', 'Қарап шығу күтілуде']
+assignees:
+  - lissy93
+body:
+  # Location
+  - type: input
+    id: location
+    attributes:
+      label: Орналасуы 
+      description: >-
+        Түзету қай бөлімге (және егер қолданылса, кіші бөлімге) енгізілуі керектігін көрсетіңіз
+      placeholder:
+    validations:
+      required: true
+
+  # Amendments description
+  - type: textarea
+    id: amendments
+    attributes:
+      label: Түзету 
+      description: |
+        Қандай түзетулер енгізу керектігін сипаттаңыз.
+        Мазмұн өзгерісіне қатысты болса, кез келген ақпараттың сақтық көшірмесін жасауға сілтемелер беріңіз.
+      placeholder: 
+    validations:
+      required: true
+
+  # Can user submit PR
+  - type: dropdown
+    id: canImplement
+    attributes:
+      label: PR жібергіңіз келе ме?
+      description: Бұл түзету сіз талап арыз беруге дайынсыз ба?
+      options:
+        - 'Жоқ'
+        - 'Мүмкін'
+        - 'Иә'
+    validations:
+      required: false
+
+
+  # Confirmation checkboxes
+  - type: checkboxes
+    id: idiot-check
+    attributes:
+      label: Өтінемін, құсбелгілерді қойыңыз
+      options:
+        - label: Менің білуімше, мен берген ақпарат дұрыс 
+          required: true
+        - label: Осыған ұқсас билет бұрын ашылмағанын тексердім 
+          required: true
+        - label: Репозиторийдің [Мінез-құлық кодексіне](https://github.com/Lissy93/personal-security-checklist/blob/master/.github/CODE_OF_CONDUCT.md) келісемін
+          required: true

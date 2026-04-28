@@ -1,0 +1,45 @@
+name: 🐙 gh-pages сайтын жаңарту
+
+on:
+  workflow_dispatch: # Manual dispatch
+  push:
+    branches: [ master ]
+    paths: ['CHECKLIST.md']
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Репозиторийді тексеру
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+
+      - name: Git конфигурациялау
+        run: |
+          git config --global user.email "liss-bot@d0h.co"
+          git config --global user.name "Liss.Bot"
+
+      - name: CHECKLIST.md файлын gh-pages файлына көшіріңіз
+        run: |
+          # Барлық тармақтарды алу
+          git fetch --all
+          
+          # gh-pages тармағына ауысу
+          git checkout gh-pages
+          
+          # Негізгі тармақтан CHECKLIST көшіріңіз
+          git checkout master -- CHECKLIST.md
+          
+          # CHECKLIST.md файлын түбірлік каталогқа жылжытып, қайта атаңыз
+          mv CHECKLIST.md README.md
+          
+          # Өзгерістер бар-жоғын тексеріңіз, егер бар болса, бекітіп, іске қосыңыз
+          if [ -n "$(git status --porcelain)" ]; then
+            git add README.md
+            git commit -m "Update README.md from master branch"
+            git push origin gh-pages
+          else
+            echo "No changes in README.md"
+          fi

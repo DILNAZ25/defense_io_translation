@@ -1,0 +1,56 @@
+name: Алып тастау
+description: ❌ Тізімнен алып тастау керек нәрсені ұсыныңыз
+title: '[АЛЫП ТАСТАУ] <тақырып>'
+labels: ['Ұсынылатын алып тастау', 'Қарап шығу күтілуде']
+assignees:
+  - lissy93
+body:
+  # Location
+  - type: input
+    id: location
+    attributes:
+      label: Нені алып тастау керек?
+      description: >-
+        Қай тармаққа және қай бөлімге сілтеме жасап отырғаныңызды көрсетіңіз
+      placeholder:
+    validations:
+      required: true
+
+  # Removal description
+  - type: textarea
+    id: removal
+    attributes:
+      label: Негіздеме
+      description: |
+        Неліктен мұны алып тастау керектігін түсіндіріңіз
+        Қажет болған жағдайда, кез келген ақпаратты растау үшін сенімді дереккөздерге сілтемелер беріңіз
+      placeholder: 
+    validations:
+      required: true
+
+  # Can user submit PR
+  - type: dropdown
+    id: canImplement
+    attributes:
+      label: PR жібергіңіз келе ме?
+      description: Бұл мүмкіндікті жою үшін сұраныс жіберуге дайынсыз ба?
+      options:
+        - 'Жоқ'
+        - 'Мүмкін'
+        - 'Иә'
+    validations:
+      required: false
+
+  # Confirmation checkboxes
+  - type: checkboxes
+    id: idiot-check
+    attributes:
+      label:  Өтінемін, құсбелгілерді қойыңыз
+      options:
+        - label: Менің білуімше, мен берген ақпарат дұрыс 
+          required: true
+        - label: Осыған ұқсас билет бұрын ашылмағанын тексердім 
+          required: true
+        - label: Репозиторийдің [Мінез-құлық кодексіне](https://github.com/Lissy93/personal-security-checklist/blob/master/.github/CODE_OF_CONDUCT.md) келісемін
+          required: true
+

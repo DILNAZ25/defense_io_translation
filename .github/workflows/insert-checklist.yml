@@ -1,0 +1,50 @@
+name: ☑️ YAML-ден Markdown жасау және енгізу
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths: ['personal-security-checklist.yml']
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Репозиторийді тексеру 🛎️
+        uses: actions/checkout@v2
+        
+      # Get current date-time (used for commit message)
+      - name: Күнді алыңыз 📅
+        id: date
+        run: echo "::set-output name=date::$(date +'%d-%b-%Y')"
+        
+      # Downloads + installs Python (used for running gen scripts)  
+      - name: Python орнату 🐍
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.x'
+          
+      # Install contents of requirements.txt
+      - name: Тәуелділіктерді орнату 📥
+        run: |
+          python -m pip install --upgrade pip
+          cd lib && pip install -r requirements.txt
+
+      # The make command triggers all the Python scripts, generates output
+      - name: make командасын іске қосу 🔨
+        run: python lib/generate.py
+
+      # Commit and push the outputed JSON files
+      - name: Жасалған файлдарды коммит және пуш ⤴️
+        run: |
+          git config --global user.name "Liss-Bot"
+          git config --global user.email "alicia-gh-bot@mail.as93.net"
+          git pull origin master
+          git add CHECKLIST.md
+          if git diff --staged --quiet; then
+            echo "Nothin new added, so nothing to commit, exiting..."
+          else
+            git commit -m "Updates checklist (auto-generated, on ${{ steps.date.outputs.date }})"
+            git push
+          fi

@@ -1,0 +1,56 @@
+name: Қосу 
+description: 🆕 Тізімге қосуды ұсыныңыз
+title: '[ҚОСУ] <тақырып>'
+labels: ['Ұсынылған қосу', 'Қарау күтілуде']
+assignees:
+  - lissy93
+body:
+  # Location
+  - type: input
+    id: location
+    attributes:
+      label: Орналасуы
+      description: >-
+        Қосымшаны қай бөлімге (және қосалқы бөлімге) енгізу керектігігн көрсетіңіз
+      placeholder:
+    validations:
+      required: true
+
+  # Addition Info
+  - type: textarea
+    id: addition
+    attributes:
+      label: Қосымша
+      description: |
+        Не қосу керектігін сипаттаңыз
+        Мүмкін болса, кез келген ақпаратты растау үшін беделді дереккөздерге сілтемелер беріңіз
+      placeholder: 
+    validations:
+      required: true
+
+  # Can user submit PR
+  - type: dropdown
+    id: canImplement
+    attributes:
+      label: PR жібергіңіз келе ме?
+      description: Бұл қосымшаны сіз талап арыз беруге дайынсыз ба?
+      options:
+        - 'Жоқ'
+        - 'Мүмкін'
+        - 'Иә'
+    validations:
+      required: false
+
+
+  # Confirmation checkboxes
+  - type: checkboxes
+    id: idiot-check
+    attributes:
+      label: Өтінемін, құсбелгілерді қойыңыз
+      options:
+        - label: Менің білуімше, мен берген ақпарат дұрыс 
+          required: true
+        - label: Осыған ұқсас билет бұрын ашылмағанын тексердім 
+          required: true
+        - label: Репозиторийдің [Мінез-құлық кодексіне](https://github.com/Lissy93/personal-security-checklist/blob/master/.github/CODE_OF_CONDUCT.md) келісемін 
+          required: true
